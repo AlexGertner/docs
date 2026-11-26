@@ -1,0 +1,28 @@
+---
+title: "Get an Item"
+description: "Retrieve a single item by ID."
+api: "GET https://api.framen.com/lite/public/items/{itemId}"
+---
+
+## Get an Item
+
+Retrieve a single item by its ID.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="itemId" type="string" required>
+  The ID of the item.
+</ParamField>
+
+### Response
+
+Returns an [Item object](/content-api/items/overview#item-object).
+
+### Example Request
+
+```bash
+curl -X GET https://api.framen.com/lite/public/items/ITEM_ID \
+  -H "x-api-key: YOUR_API_KEY"
+```

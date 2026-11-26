@@ -1,0 +1,45 @@
+---
+title: "Access"
+description: "What you approve when you connect FRAMEN to Claude."
+---
+
+Claude acts as you. It sees and changes only what your FRAMEN login can, within your role and location access. These are the permissions on the approval screen.
+
+## Permissions
+
+| Permission | What it lets Claude do |
+| --- | --- |
+| **View campaigns** | Find campaigns, read their details and reports, list the locations a campaign can use, and look up places for targeting |
+| **Make changes to campaigns** | Change budget and targeting, share reports through a public link and stop sharing them, and attach creatives to campaigns |
+| **Upload creatives to your gallery** | Add images to your gallery and attach gallery creatives to campaigns |
+| **View screens** | Find screens and see their details, including what they are playing |
+| **Make changes to screens** | Rename screens and change their orientation and rotation |
+| **View account information** | Read basic details of your FRAMEN account |
+
+<Info>
+  Attaching a creative to a campaign needs both **Upload creatives to your gallery** and **Make changes to campaigns**.
+</Info>
+
+## Tool reference
+
+Claude shows these tool names in the connector's settings and when it asks for approval. Each tool needs the permission in the right-hand column.
+
+| Tool | What it does | Permission |
+| --- | --- | --- |
+| `list_campaigns` | Find campaigns | View campaigns |
+| `get_campaign` | Details of one campaign | View campaigns |
+| `get_campaign_report` | Report for one campaign | View campaigns |
+| `list_campaign_reports` | Reports for many campaigns, one row each | View campaigns |
+| `aggregate_campaign_reports` | Rankings across many campaigns | View campaigns |
+| `list_campaign_locations` | Locations a campaign can run on | View campaigns |
+| `find_geo_places` | Look up places for geotargeting | View campaigns |
+| `edit_campaign` | Change budget, venue types, locations and geotargeting | Make changes to campaigns |
+| `share_campaign_report` | Share a report or change what it shows | Make changes to campaigns |
+| `stop_sharing_campaign_report` | Stop sharing a report | Make changes to campaigns |
+| `add_creative_to_gallery` | Add an image to the gallery, optionally onto a campaign | Upload creatives to your gallery, plus Make changes to campaigns to attach it |
+| `attach_creative_to_campaign` | Attach a gallery creative to a campaign | Upload creatives to your gallery and Make changes to campaigns |
+| `list_screens` | Find screens | View screens |
+| `get_screen` | Details of one screen | View screens |
+| `rename_screen` | Rename a screen | Make changes to screens |
+| `set_screen_orientation` | Switch landscape or portrait | Make changes to screens |
+| `set_screen_rotation` | Turn the picture 0°, 90°, 180° or 270° | Make changes to screens |

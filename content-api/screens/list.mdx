@@ -1,0 +1,32 @@
+---
+title: "List Screens"
+description: "Retrieve all FRAMEN App screens in your account."
+api: "GET https://api.framen.com/lite/public/screens"
+---
+
+## List Screens
+
+Retrieve all screens in your account that run the FRAMEN App.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Page size. If omitted, all results are returned.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  The `cursor` value returned by the previous response.
+</ParamField>
+
+### Response
+
+Returns a paginated list of [Screen objects](/content-api/screens/overview#screen-object). See [Pagination](/content-api/items/overview#pagination).
+
+### Example Request
+
+```bash
+curl -X GET https://api.framen.com/lite/public/screens \
+  -H "x-api-key: YOUR_API_KEY"
+```

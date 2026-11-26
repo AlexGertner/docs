@@ -1,0 +1,38 @@
+---
+title: "Introduction"
+description: "Manage your own content on screens running the FRAMEN App."
+---
+
+<Info>
+  **Is this the right API for you?** The Screen Manager API is for screens running the **FRAMEN App** app. If you use your own player or CMS, use the [Ad Serving API](/api-reference/introduction) instead. See [Choose your integration](/start-here).
+</Info>
+
+## Overview
+
+The FRAMEN Screen Manager API lets you manage what plays on your FRAMEN App screens, the same way you would in the FRAMEN Dashboard. Use it to upload your own content, set how often and when it plays, and send it to your screens.
+
+Ads are **not** part of this API. The FRAMEN App requests and plays ads automatically between your content.
+
+### Base URL
+
+```text
+https://api.framen.com/lite/public
+```
+
+### What you can do
+
+- **Items** — Upload and manage your own content (videos, images, websites)
+- **Screens** — List your FRAMEN App screens and see what plays on them
+- **Assign content** — Send items to screens, or remove them
+- **Account** — Check your account and API key status
+
+## Getting started
+
+1. **Get your API key** — See [Authentication](/content-api/authentication)
+2. **Upload an item** — Add your first video or image via [Upload an Item](/content-api/items/upload)
+3. **Find your screens** — Get your screen IDs via [List Screens](/content-api/screens/list)
+4. **Send it to screens** — Assign the item via [Assign Item to Screens](/content-api/items/assign-screens)
+
+<Warning>
+  Never call the Ad Serving API's [Get Spot](/api-reference/ad-delivery/get-spot) for a screen that runs the FRAMEN App. The app already requests ads — extra requests distort forecasts and lead to under-delivery.
+</Warning>

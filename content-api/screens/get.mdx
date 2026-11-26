@@ -1,0 +1,28 @@
+---
+title: "Get a Screen"
+description: "Retrieve a single FRAMEN App screen by ID."
+api: "GET https://api.framen.com/lite/public/screens/{screenId}"
+---
+
+## Get a Screen
+
+Retrieve a single FRAMEN App screen by its ID.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="screenId" type="string" required>
+  The ID of the screen.
+</ParamField>
+
+### Response
+
+Returns a [Screen object](/content-api/screens/overview#screen-object).
+
+### Example Request
+
+```bash
+curl -X GET https://api.framen.com/lite/public/screens/SCREEN_ID \
+  -H "x-api-key: YOUR_API_KEY"
+```

@@ -1,0 +1,38 @@
+---
+title: "Assign Item to Screens"
+description: "Send an item to one or more screens."
+api: "POST https://api.framen.com/lite/public/items/{itemId}/screens/assign"
+---
+
+## Assign Item to Screens
+
+Send one item to one or more FRAMEN App screens. The item then plays in the screens' loop, following its frequency and schedule.
+
+<Tip>
+  To send **several items to one screen**, use [Assign Items to Screen](/content-api/screens/assign-items).
+</Tip>
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="itemId" type="string" required>
+  The ID of the item.
+</ParamField>
+
+<ParamField body="screenIds" type="string[]" required>
+  IDs of the screens to assign the item to. Get them via [List Screens](/content-api/screens/list).
+</ParamField>
+
+### Response
+
+Returns `screenIds` — the screens the item was assigned to.
+
+### Example Request
+
+```bash
+curl -X POST https://api.framen.com/lite/public/items/ITEM_ID/screens/assign \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "screenIds": ["SCREEN_ID_1", "SCREEN_ID_2"] }'
+```

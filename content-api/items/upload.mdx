@@ -1,0 +1,37 @@
+---
+title: "Upload an Item"
+description: "Upload a new video or image as an item."
+api: "PUT https://api.framen.com/lite/public/items/upload"
+---
+
+## Upload an Item
+
+Creates a new item from a file. The item is **not** shown on any screen until you assign it — see [Assign Item to Screens](/content-api/items/assign-screens).
+
+<Info>
+  After upload, FRAMEN optimizes the file automatically. Shortly after, `url`, `mimeType`, `width` and `height` may change.
+</Info>
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField query="title" type="string">
+  Title of the new item.
+</ParamField>
+
+<ParamField body="file" type="file" required>
+  The media file, sent as `multipart/form-data`.
+</ParamField>
+
+### Response
+
+Returns the created [Item object](/content-api/items/overview#item-object).
+
+### Example Request
+
+```bash
+curl -X PUT "https://api.framen.com/lite/public/items/upload?title=Summer%20menu" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -F "file=@summer-menu.mp4"
+```

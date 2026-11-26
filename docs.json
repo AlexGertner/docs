@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/schema.json",
-  "name": "Screen Manager API",
+  "name": "FRAMEN Screen Manager APIs",
   "theme": "mint",
   "logo": {
     "light": "/logo_light.svg",
@@ -34,13 +34,26 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/api-reference/introduction"
+      "destination": "/start-here"
     }
   ],
   "navigation": {
     "tabs": [
       {
-        "tab": "Screen Manager",
+        "tab": "Start here",
+        "icon": "signs-post",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "start-here",
+              "glossary"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Ad Serving",
         "groups": [
           {
             "group": "Getting Started",
@@ -101,6 +114,75 @@
               "api-reference/creative-approvals/reject"
             ]
           }
+        ],
+        "icon": "server"
+      },
+      {
+        "tab": "Screen Manager",
+        "icon": "tv",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "content-api/introduction",
+              "content-api/authentication",
+              "content-api/account/get-account"
+            ]
+          },
+          {
+            "group": "Items",
+            "pages": [
+              "content-api/items/overview",
+              "content-api/items/list",
+              "content-api/items/upload",
+              "content-api/items/get",
+              "content-api/items/update",
+              "content-api/items/list-screens",
+              "content-api/items/assign-screens",
+              "content-api/items/remove-screens"
+            ]
+          },
+          {
+            "group": "Screens",
+            "pages": [
+              "content-api/screens/overview",
+              "content-api/screens/list",
+              "content-api/screens/get",
+              "content-api/screens/list-items",
+              "content-api/screens/assign-items",
+              "content-api/screens/remove-items"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Claude Connector",
+        "icon": "sparkles",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "claude-connector/overview",
+              "claude-connector/setup"
+            ]
+          },
+          {
+            "group": "What you can ask",
+            "pages": [
+              "claude-connector/reports",
+              "claude-connector/campaign-changes",
+              "claude-connector/sharing-reports",
+              "claude-connector/creatives",
+              "claude-connector/screens"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "claude-connector/access",
+              "claude-connector/limits"
+            ]
+          }
         ]
       }
     ]
@@ -133,5 +215,5 @@
     "eyebrows": "breadcrumbs",
     "latex": false
   },
-  "description": "APIs to support inventory management and ad-delivery"
+  "description": "Ad Serving API for your own player or CMS, Screen Manager API for the FRAMEN App"
 }

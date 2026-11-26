@@ -1,0 +1,49 @@
+---
+title: "Overview"
+description: "Your screens running the FRAMEN App."
+---
+
+## Screens
+
+A **Screen** is a display running the FRAMEN App app. It appears in your account once the FRAMEN App is installed and connected. In the Screen Manager API, screens are **read-only**: you can list them and manage which items play on them.
+
+<Warning>
+  **Want to register your own screens?** Screens can't be created via API. If you run your own player or CMS, register screens with the Ad Serving API — see [Create a Screen](/api-reference/screens/create).
+</Warning>
+
+### Screen Object
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `screenId` | string | Unique identifier of the screen |
+| `title` | string | Screen name |
+| `locationId` | string | ID of the location |
+| `locationTitle` | string | Name of the location |
+| `country` | string | Location country |
+| `city` | string | Location city |
+| `lastPing` | string | Last time the screen was online. ISO 8601 timestamp, UTC |
+| `createdAt` | string | ISO 8601 timestamp, UTC |
+| `modifiedAt` | string | ISO 8601 timestamp, UTC |
+
+### Example Screen Object
+
+```json
+{
+  "screenId": "SCREEN_ID",
+  "title": "Reception",
+  "locationId": "LOCATION_ID",
+  "locationTitle": "Downtown Gym",
+  "country": "DE",
+  "city": "Berlin",
+  "lastPing": "2026-11-03T09:58:12Z",
+  "createdAt": "2026-01-15T08:00:00Z",
+  "modifiedAt": "2026-10-20T14:30:00Z"
+}
+```
+
+### Common Use Cases
+
+- **Find screen IDs**: List your screens to target items
+- **Check status**: Use `lastPing` to see if a screen is online
+- **See what plays**: List the items assigned to a screen
+- **Manage content per screen**: Assign or remove several items at once

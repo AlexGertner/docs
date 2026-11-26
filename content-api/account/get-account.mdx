@@ -1,0 +1,29 @@
+---
+title: "Get Account"
+description: "Get general information about your account."
+api: "GET https://api.framen.com/lite/public/user"
+---
+
+## Get Account
+
+Returns basic information about the account the API key belongs to. Useful to test that your key works.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+### Response
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `username` | string | Your username |
+| `rootAccountEmail` | string | Email of the main account |
+| `activeApiKeys` | integer | Number of active API keys |
+| `revokedApiKeys` | integer | Number of revoked API keys |
+
+### Example Request
+
+```bash
+curl -X GET https://api.framen.com/lite/public/user \
+  -H "x-api-key: YOUR_API_KEY"
+```

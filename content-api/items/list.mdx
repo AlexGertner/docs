@@ -1,0 +1,32 @@
+---
+title: "List Items"
+description: "Retrieve all items in your account."
+api: "GET https://api.framen.com/lite/public/items"
+---
+
+## List Items
+
+Retrieve all items (your own content) in your account.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Page size. If omitted, all results are returned.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  The `cursor` value returned by the previous response.
+</ParamField>
+
+### Response
+
+Returns a paginated list of [Item objects](/content-api/items/overview#item-object) in `result`, plus `totalCount`, `cursor` and `hasNext`. See [Pagination](/content-api/items/overview#pagination).
+
+### Example Request
+
+```bash
+curl -X GET "https://api.framen.com/lite/public/items?limit=50" \
+  -H "x-api-key: YOUR_API_KEY"
+```

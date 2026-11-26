@@ -1,0 +1,23 @@
+---
+title: "Glossary"
+description: "Terms used across the Ad Serving API and the Screen Manager API."
+icon: "book"
+---
+
+Some words look similar across the two APIs but mean different things. Use this page to keep them apart.
+
+| Term | Meaning | Used in |
+| --- | --- | --- |
+| **Location** | A physical venue (gym, hotel, office…) with one or more screens. | Ad Serving API (create) · Screen Manager API (read-only, on screens) |
+| **Screen** | A display device. In the Ad Serving API **you register it** (your own `screen_id`). In the Screen Manager API it's a **Screen** created by installing the FRAMEN App — you can only read it. | Both — but different objects |
+| **Item** | **Your own content** (video, image or website) that you upload and play on FRAMEN App screens. Items are **not ads**. | Screen Manager API |
+| **Creative** | An **advertiser's ad** that must be approved before it plays on your screens. | Ad Serving API |
+| **Spot** | One ad (plus optional news) returned by [Get Spot](/api-reference/ad-delivery/get-spot) for one playout on one screen. | Ad Serving API |
+| **Proof of play (PoP)** | The confirmation your player sends after a spot was shown. Only confirmed playouts are paid. | Ad Serving API |
+| **Loop duration** | Seconds for one full rotation of content on a screen. | Ad Serving API |
+| **org_token** | Your organization token, sent in the URL path. | Ad Serving API |
+| **API key** | Your personal key, sent in the `x-api-key` header. | Screen Manager API |
+
+<Note>
+  Not sure which API you need? See [Choose your integration](/start-here).
+</Note>

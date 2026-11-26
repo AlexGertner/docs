@@ -1,0 +1,71 @@
+---
+title: "Update an Item"
+description: "Change an item's title, duration, priority, frequency or schedule."
+api: "POST https://api.framen.com/lite/public/items/{itemId}/update"
+---
+
+## Update an Item
+
+Change how an item plays. Send only the fields you want to change — `null` or a missing field keeps the current value.
+
+<Warning>
+  **The schedule is replaced as a whole.** If you send a `schedule`, every subfield is stored exactly as sent. A `null` subfield **removes** that value. Example: sending `"startDate": null` removes an existing start date. Always send the full schedule you want.
+</Warning>
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="itemId" type="string" required>
+  The ID of the item.
+</ParamField>
+
+<ParamField body="title" type="string">
+  New title.
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  Playout duration in **seconds**. Fixed by the file for videos; only images and websites can be changed.
+</ParamField>
+
+<ParamField body="isPriority" type="boolean">
+  Whether the item plays with priority in the loop.
+</ParamField>
+
+<ParamField body="frequency" type="integer">
+  How often the item plays, on a scale of 2 to 20.
+</ParamField>
+
+<ParamField body="removeFrequency" type="boolean">
+  Set to `true` to remove the frequency.
+</ParamField>
+
+<ParamField body="schedule" type="object">
+  When the item may play. See [Schedule object](/content-api/items/overview#schedule-object).
+</ParamField>
+
+<ParamField body="removeSchedule" type="boolean">
+  Set to `true` to remove the schedule.
+</ParamField>
+
+### Response
+
+Returns the updated [Item object](/content-api/items/overview#item-object).
+
+### Example Request
+
+```bash
+curl -X POST https://api.framen.com/lite/public/items/ITEM_ID/update \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "frequency": 5,
+    "schedule": {
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "limitDays": ["MON", "TUE", "WED", "THU", "FRI"],
+      "startHour": 8,
+      "endHour": 17
+    }
+  }'
+```

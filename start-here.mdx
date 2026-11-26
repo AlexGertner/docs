@@ -1,0 +1,46 @@
+---
+title: "Choose your integration"
+description: "FRAMEN offers two APIs for Screen Managers. Pick the one that matches how your screens play content."
+icon: "signs-post"
+---
+
+## Which API do you need?
+
+Answer one question: **Do your screens run the FRAMEN App app?**
+
+<CardGroup cols={2}>
+  <Card title="No — I use my own player or CMS" icon="server" href="/api-reference/introduction">
+    **Ad Serving API**
+
+    Register your locations and screens, request ads in real time, send proof of play and approve creatives.
+  </Card>
+
+  <Card title="Yes — my screens run the FRAMEN App" icon="tv" href="/content-api/introduction">
+    **Screen Manager API**
+
+    Upload your own content (Items) and send it to your FRAMEN App screens. Ads are handled by the app automatically.
+  </Card>
+</CardGroup>
+
+## The two APIs at a glance
+
+|  | Ad Serving API | Screen Manager API |
+| --- | --- | --- |
+| **For screens running** | Your own player / CMS | The FRAMEN App app |
+| **What you do with it** | Register inventory, request ads, send proof of play | Manage your own content and playlists |
+| **Who requests ads** | Your player, via [Get Spot](/api-reference/ad-delivery/get-spot) | The FRAMEN App app — automatically |
+| **Screens** | You **create** them via the API | **Read-only** — screens are created by installing the FRAMEN App |
+| **Authentication** | `org_token` in the URL path | `x-api-key` header |
+| **Base path** | `https://api.framen.com/vendor/…` | `https://api.framen.com/lite/public/…` |
+
+<Warning>
+  **Don't mix the two on the same screen.** If a screen runs the FRAMEN App, never call [Get Spot](/api-reference/ad-delivery/get-spot) for it. The app already requests ads, so extra requests are counted as extra inventory — forecasts become too high and campaigns under-deliver.
+</Warning>
+
+## Not sure?
+
+- You built or licensed your own playback software → **Ad Serving API**
+- You installed the FRAMEN App app (or use FRAMEN hardware) → **Screen Manager API**
+- Still unsure? Contact [support@framen.com](mailto:support@framen.com).
+
+See the [Glossary](/glossary) for the difference between Screens, Items, Creatives and Spots.

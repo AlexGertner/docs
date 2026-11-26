@@ -8,7 +8,11 @@ api: "GET https://api.framen.com/v3/vendor/{org_token}/1/rt_ad/{screen_id}"
 
 Request a single creative for a single playout on a specific screen. Returns content (news or ad) along with a proof-of-play URL.
 
-This is part of the **Vendor Default API** for real-time ad serving, separate from the SMAPI CRUD endpoints.
+This is part of the **Vendor Default API** for real-time ad serving, separate from the Ad Serving CRUD endpoints.
+
+<Warning>
+  **Only for your own player.** Don't call Get Spot for screens that run the **FRAMEN App** app — the app already requests ads. Extra requests are counted as extra inventory, which makes forecasts too high and leads to under-delivery. FRAMEN App users manage their content with the [Screen Manager API](/content-api/introduction).
+</Warning>
 
 <Info>
   **Need a test campaign?** 
@@ -58,7 +62,31 @@ The `news` object additionally contains:
 2. Player pre-caches content.
 3. Player plays the content.
 4. Player fires the proof-of-play GET request. **Must happen within 1 hour** of the original request.
-5. Repeat for next spot.
+5. Request the next spot **only when the current slot is over** — whether or not an ad was returned. The time between two requests must always be one full slot. See [Request timing](#request-timing).
+
+<Warning>
+  **Never start a fixed timer right after the request.** If an empty response makes the screen request again sooner, your request count drops as soon as ads are delivered. All platforms forecast and sell inventory as if every request can be filled, so this leads to over-promised inventory and under-delivery.
+</Warning>
+
+### Request timing
+
+**Rule:** a screen must send exactly as many requests as it could play ads if **every** request were filled.
+
+- **Ad returned:** play it for its `duration`, then request again.
+- **No ad returned:** play your own content for the **same slot length**, then request again.
+
+**Example — screen with a 15-second slot:**
+
+| Setup | No ad | Ad returned | Result |
+| --- | --- | --- | --- |
+| ❌ Retry 5 s after an empty response | 720 requests/h | 240 requests/h | Forecast is 3× too high |
+| ✅ Wait one full slot every time | 240 requests/h | 240 requests/h | Forecast is correct |
+
+**Why it matters:** platforms forecast and sell inventory based on your request volume. If requests fall when demand rises, every forecast is too high, campaigns under-deliver, and buyers lose trust in your screens.
+
+<Tip>
+  Check your setup in the [Proof-of-Play dashboard](/api-reference/ad-delivery/proof-of-play#proof-of-play-dashboard): hourly request counts should stay stable whether few or many requests get an ad.
+</Tip>
 
 ### Example Request
 

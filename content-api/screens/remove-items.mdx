@@ -1,0 +1,34 @@
+---
+title: "Remove Items from Screen"
+description: "Stop one or more items from playing on a screen."
+api: "POST https://api.framen.com/lite/public/screens/{screenId}/items/remove"
+---
+
+## Remove Items from Screen
+
+Remove one or more items from a single FRAMEN App screen. The items themselves are kept in your account.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="screenId" type="string" required>
+  The ID of the screen.
+</ParamField>
+
+<ParamField body="itemIds" type="string[]" required>
+  IDs of the items to remove.
+</ParamField>
+
+### Response
+
+Returns `itemIds` — the items removed from the screen.
+
+### Example Request
+
+```bash
+curl -X POST https://api.framen.com/lite/public/screens/SCREEN_ID/items/remove \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "itemIds": ["ITEM_ID_1"] }'
+```

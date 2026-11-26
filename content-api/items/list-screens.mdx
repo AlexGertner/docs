@@ -1,0 +1,36 @@
+---
+title: "List Item's Screens"
+description: "Get the screens an item is assigned to."
+api: "GET https://api.framen.com/lite/public/items/{itemId}/screens"
+---
+
+## List Item's Screens
+
+Get all FRAMEN App screens the item is currently assigned to.
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key.
+</ParamField>
+
+<ParamField path="itemId" type="string" required>
+  The ID of the item.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Page size. If omitted, all results are returned.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  The `cursor` value returned by the previous response.
+</ParamField>
+
+### Response
+
+Returns a paginated list of [Screen objects](/content-api/screens/overview#screen-object). See [Pagination](/content-api/items/overview#pagination).
+
+### Example Request
+
+```bash
+curl -X GET https://api.framen.com/lite/public/items/ITEM_ID/screens \
+  -H "x-api-key: YOUR_API_KEY"
+```

@@ -1,0 +1,72 @@
+---
+title: "Overview"
+description: "Use your FRAMEN account in Claude"
+---
+
+## Overview
+
+The FRAMEN connector lets you use your FRAMEN account in Claude. Ask in plain language to check how your campaigns are delivering, change budgets and targeting, share reports with clients, add creatives and manage your screens.
+
+Claude works with the same access you have in the FRAMEN dashboard.
+
+### Connector address
+
+```text
+https://api.framen.com/mcp
+```
+
+### What you can do
+
+<CardGroup cols={2}>
+  <Card title="Reports" icon="chart-line" href="/claude-connector/reports">
+    Ask about one campaign or all of them, for any date range.
+  </Card>
+
+  <Card title="Campaign changes" icon="sliders" href="/claude-connector/campaign-changes">
+    Change budget, venue types, locations and geotargeting.
+  </Card>
+
+  <Card title="Sharing reports" icon="share-nodes" href="/claude-connector/sharing-reports">
+    Send results to people without a FRAMEN login.
+  </Card>
+
+  <Card title="Creatives" icon="image" href="/claude-connector/creatives">
+    Attach artwork from your gallery or add new images.
+  </Card>
+
+  <Card title="Screens" icon="tv" href="/claude-connector/screens">
+    Find screens, see what they play, rename and rotate them.
+  </Card>
+
+  <Card title="Set up" icon="plug" href="/claude-connector/setup">
+    Connect FRAMEN to Claude in about a minute.
+  </Card>
+</CardGroup>
+
+## Example
+
+You ask:
+
+> Which of my campaigns are delivering today, and how are they pacing?
+
+Claude answers:
+
+> Three campaigns for Acme Fitness are delivering today. Figures cover November 1 to 25.
+
+| Campaign | Impressions | Pacing |
+| --- | --: | --: |
+| Spring Gym Push | 412,380 | 104% |
+| City Run Week | 96,210 | 98% |
+| New Members Q4 | 58,940 | 77% |
+
+> New Members Q4 is behind plan. I can add more venue types or cities to its targeting.
+
+## Getting started
+
+1. **Connect FRAMEN to Claude** — See [Set up](/claude-connector/setup)
+2. **Check what you approve** — See [Access](/claude-connector/access)
+3. **Start asking** — Try a prompt from [Reports](/claude-connector/reports)
+
+<Info>
+  Claude acts as you. It sees and changes only what your FRAMEN login can, within your role and location access.
+</Info>

@@ -24,3 +24,7 @@ curl -X GET "https://api.framen.com/pop/5Kv88XyDCkWHf4DTHeS63BmAmMjWatjZRYcWN1cW
 ### Proof-of-Play Dashboard
 
 Use the [Proof-of-Play Dashboard](https://metabase.framen.io/public/question/dcb346a7-1bef-48e1-9db8-1bdda0b35ff1) to monitor proof-of-play rates for your screens. Filter by `org_token` and `screen_id` to view hourly request counts, response counts, PoP counts, and PoP rates.
+
+<Tip>
+  **Check your request timing:** hourly request counts should stay stable whether few or many requests get an ad. If requests drop when more responses come back, your player requests too often on empty responses. See [Request timing](/api-reference/ad-delivery/get-spot#request-timing).
+</Tip>

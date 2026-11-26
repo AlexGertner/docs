@@ -17,6 +17,10 @@ This endpoint returns creatives that are actively scheduled or about to run on y
 - **Monitor campaigns**: Track which approved creatives are actively scheduled
 - **Optimize delivery**: Ensure creative assets are available locally for fast playback
 
+<Note>
+  Delivery forecasts assume your screens send ad requests at a steady rhythm. If a player requests faster after empty responses, forecasts overestimate what your screens can deliver. See [Request timing](/api-reference/ad-delivery/get-spot#request-timing).
+</Note>
+
 <ParamField path="org_token" type="string" required>
   Your organization token (e.g., `Org_4KmTqZnWpLx`).
 </ParamField>

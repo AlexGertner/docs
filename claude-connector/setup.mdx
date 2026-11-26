@@ -1,0 +1,29 @@
+---
+title: "Set Up"
+description: "Connect FRAMEN to Claude in about a minute."
+---
+
+You need a FRAMEN dashboard login and a Claude plan that supports custom connectors.
+
+## Connector address
+
+```text
+https://api.framen.com/mcp
+```
+
+## Connect
+
+1. **Add the connector** — In Claude, open **Settings → Connectors** and choose **Add custom connector**. Name it `FRAMEN` and paste the address above.
+2. **Sign in** — Click **Connect** and sign in with your FRAMEN dashboard login.
+3. **Approve access** — Review what Claude may do with your FRAMEN account and approve it. See [Access](/claude-connector/access).
+4. **Start asking** — In a new chat, check that FRAMEN is on in the tools menu, then try a question from these pages.
+
+## Good to know
+
+- On Claude Team and Enterprise plans, an owner adds custom connectors for the whole organization. Each member then connects with their own FRAMEN login.
+- Other AI apps that support remote MCP connectors can use the same address, as long as their sign-in returns to a secure web (`https`) address.
+- To disconnect, remove FRAMEN under **Settings → Connectors** in Claude.
+
+<Warning>
+  Sign-in that returns to your own computer (`localhost`) isn't supported.
+</Warning>

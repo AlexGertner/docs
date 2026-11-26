@@ -1,0 +1,96 @@
+---
+title: "Overview"
+description: "Upload and manage your own content for FRAMEN App screens."
+---
+
+## Items
+
+An **Item** is a piece of **your own content** — a video, an image or a website — that plays on your FRAMEN App screens. You decide which screens it plays on, how often, and when.
+
+<Warning>
+  **Items are not ads.** Uploading items does not create ad inventory or revenue. Ads are delivered by the FRAMEN App automatically. Advertiser ads that need your approval are called **Creatives** — see the [Glossary](/glossary).
+</Warning>
+
+### Key Concepts
+
+- **Type**: `VIDEO`, `IMAGE` or `WEBSITE`
+- **Duration**: Playout time in seconds. Fixed by the file for videos; you can set it for images and websites
+- **Priority**: Priority items play with priority in the loop
+- **Frequency**: How often the item plays, on a scale of 2 to 20
+- **Schedule**: Optional date range, weekdays and hours when the item may play
+- **Optimization**: After upload, FRAMEN optimizes the file automatically. `url`, `mimeType`, `width` and `height` may change shortly after
+
+### Item Object
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `itemId` | string | Unique identifier of the item |
+| `title` | string | Item title |
+| `type` | string | `VIDEO`, `IMAGE` or `WEBSITE` |
+| `url` | string | Media source URL |
+| `mimeType` | string | MIME type (e.g., `video/mp4`) |
+| `duration` | integer | Playout duration in **seconds** |
+| `width` | integer | Width in pixels. Omitted for `WEBSITE` |
+| `height` | integer | Height in pixels. Omitted for `WEBSITE` |
+| `isPortrait` | boolean | `true` if portrait-oriented. Omitted for `WEBSITE` |
+| `hasAudioTrack` | boolean | `true` if the video has audio. Always `false` for `IMAGE` and `WEBSITE` |
+| `size` | integer | File size in bytes. Omitted for `WEBSITE` |
+| `status` | string | e.g., `RUNNING`, `SCHEDULED`, `EXPIRED`, `IN_USE`, `NOT_IN_USE` |
+| `screensCount` | integer | Number of screens the item is assigned to |
+| `isPriority` | boolean | Whether the item plays with priority |
+| `frequency` | integer | How often the item plays (2–20) |
+| `schedule` | object | See [Schedule object](#schedule-object) |
+| `createdAt` | string | ISO 8601 timestamp, UTC |
+| `modifiedAt` | string | ISO 8601 timestamp, UTC |
+
+### Schedule Object
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `startDate` | string | ISO 8601 date the item starts playing. `null` = no start date |
+| `endDate` | string | ISO 8601 date the item stops playing. `null` = no end date |
+| `limitDays` | array | Weekdays the item may play: `MON` `TUE` `WED` `THU` `FRI` `SAT` `SUN` |
+| `startHour` | integer | Local hour (0–23) the item starts playing |
+| `endHour` | integer | Local hour the item stops playing, **inclusive** (17 = until 17:59:59) |
+
+### Example Item Object
+
+```json
+{
+  "itemId": "ITEM_ID",
+  "title": "Summer menu",
+  "type": "VIDEO",
+  "url": "https://...",
+  "mimeType": "video/mp4",
+  "duration": 15,
+  "width": 1920,
+  "height": 1080,
+  "isPortrait": false,
+  "hasAudioTrack": false,
+  "size": 4823011,
+  "status": "RUNNING",
+  "screensCount": 3,
+  "isPriority": false,
+  "frequency": 5,
+  "schedule": {
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "limitDays": ["MON", "TUE", "WED", "THU", "FRI"],
+    "startHour": 8,
+    "endHour": 17
+  },
+  "createdAt": "2026-11-03T10:00:00Z",
+  "modifiedAt": "2026-11-03T10:05:00Z"
+}
+```
+
+### Pagination
+
+List endpoints accept `limit` and `cursor`. If `limit` is omitted, all results are returned. If `hasNext` is `true`, pass the returned `cursor` to the next request.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `result` | array | The objects on this page |
+| `totalCount` | integer | Total number of objects |
+| `cursor` | string | Pass to the next request to get the next page |
+| `hasNext` | boolean | Whether more pages exist |

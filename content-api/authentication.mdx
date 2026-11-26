@@ -1,0 +1,36 @@
+---
+title: "Authentication"
+description: "How to authenticate with the Screen Manager API."
+---
+
+All Screen Manager API requests require your **API key** in the `x-api-key` header.
+
+<Note>
+  This is different from the Ad Serving API, which uses an `org_token` in the URL path. An `org_token` does not work here, and an API key does not work there.
+</Note>
+
+## Getting your API key
+
+API keys are issued for your FRAMEN Dashboard account. If you don't have one yet, contact [support@framen.com](mailto:support@framen.com).
+
+You can check how many active and revoked keys your account has via [Get Account](/content-api/account/get-account).
+
+## Using the key
+
+Send the key as a header with every request:
+
+```bash
+curl -X GET "https://api.framen.com/lite/public/screens" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `401` | The API key is missing, invalid or revoked |
+| `404` | The requested item or screen doesn't exist in your account |
+
+<Warning>
+  Keep your API key confidential. Treat it like a password and do not commit it to version control or share it publicly. If your key is compromised, contact [support@framen.com](mailto:support@framen.com) immediately.
+</Warning>
